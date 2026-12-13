@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TakaCalc — ঋণের কিস্তি ও সঞ্চয় ক্যালকুলেটর | Nayon Ahamed (NayonCodeX)</title>
+<meta name="description" content="TakaCalc — free offline EMI (loan instalment), savings-goal and compound-interest calculator in taka (BDT). Installable PWA by Nayon Ahamed (NayonCodeX).">
+<meta name="theme-color" content="#04070a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#04070a;color:#e6f2f5}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:28px 0 8px}h1{margin:0;font-size:2.2rem}h1 span{color:#fbbf24}
+.tag{color:#9fb8bf;margin:8px 0 0}.card{background:#0a141b;border:1px solid #16303c;border-radius:16px;padding:18px;margin-top:18px}
+label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;background:#061017;color:#e6f2f5;border:1px solid #1e4252;border-radius:10px;padding:12px;font-size:1rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.big{font-size:1.7rem;font-weight:800;color:#fbbf24}.muted{color:#9fb8bf;font-size:.94rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:8px 4px;border-bottom:1px solid #16303c}td:last-child{text-align:right;font-weight:700}
+.credit{text-align:center;margin-top:26px;color:#9fb8bf}.credit a{color:#fbbf24}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>💰 Taka<span>Calc</span></h1>
+<p class="tag">ঋণের কিস্তি ও সঞ্চয়ের হিসাব — টাকায়, অফলাইনে<br>EMI, savings-goal &amp; compound-interest calculator (BDT)</p></header>
+
+<div class="card"><h2>🏦 ঋণের কিস্তি (EMI)</h2>
+<label>ঋণের পরিমাণ (টাকা)</label><input id="p" type="number" inputmode="decimal" value="500000" min="0">
+<div class="row"><div><label>বার্ষিক সুদের হার (%)</label><input id="r" type="number" inputmode="decimal" value="12" min="0" step="0.1"></div>
+<div><label>মেয়াদ (মাস)</label><input id="n" type="number" inputmode="numeric" value="36" min="1"></div></div>
+<p class="muted">মাসিক কিস্তি</p><div class="big" id="emi">—</div>
+<table><tr><td>মোট পরিশোধ</td><td id="emiTotal">—</td></tr>
+<tr><td>মোট সুদ</td><td id="emiInterest">—</td></tr></table></div>
+
+<div class="card"><h2>🎯 মাসিক সঞ্চয় (DPS ধরনের)</h2>
+<label>প্রতি মাসে জমা (টাকা)</label><input id="sp" type="number" inputmode="decimal" value="5000" min="0">
+<div class="row"><div><label>বার্ষিক মুনাফার হার (%)</label><input id="sr" type="number" inputmode="decimal" value="8" min="0" step="0.1"></div>
+<div><label>মেয়াদ (বছর)</label><input id="sy" type="number" inputmode="decimal" value="5" min="0" step="0.5"></div></div>
+<p class="muted">মেয়াদ শেষে আনুমানিক পাবেন</p><div class="big" id="saveTotal">—</div>
+<table><tr><td>নিজের জমা মোট</td><td id="saveOwn">—</td></tr>
+<tr><td>আনুমানিক মুনাফা</td><td id="saveGain">—</td></tr></table></div>
+
+<div class="card"><h2>📈 এককালীন বিনিয়োগ (চক্রবৃদ্ধি)</h2>
+<label>শুরুর পরিমাণ (টাকা)</label><input id="cp" type="number" inputmode="decimal" value="100000" min="0">
+<div class="row"><div><label>বার্ষিক হার (%)</label><input id="cr" type="number" inputmode="decimal" value="10" min="0" step="0.1"></div>
+<div><label>মেয়াদ (বছর)</label><input id="cy" type="number" inputmode="decimal" value="10" min="0" step="0.5"></div></div>
+<p class="muted">মেয়াদ শেষে আনুমানিক মূল্য</p><div class="big" id="compTotal">—</div>
+<table><tr><td>আনুমানিক লাভ</td><td id="compGain">—</td></tr></table>
+<p class="muted">⚠️ এগুলো আনুমানিক হিসাব মাত্র। ব্যাংক/প্রতিষ্ঠানের প্রকৃত হার, ফি ও শর্ত আলাদা হতে পারে — সিদ্ধান্তের আগে তাদের কাছ থেকে নিশ্চিত হোন।</p></div>
+
+<div class="credit"><h2>👤 Credit / তৈরি করেছেন</h2>
+<p><strong>Nayon Ahamed (NayonCodeX)</strong><br>
+GitHub: <a href="https://github.com/NayonCodeX">github.com/NayonCodeX</a><br>
+Facebook: <a href="https://www.facebook.com/profile.php?id=100090252753097">Nayon Ahamed</a></p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), num=id=>Math.max(0,parseFloat($(id).value)||0);
+const tk=v=>'৳ '+Math.round(v).toLocaleString('en-IN');
+function calc(){
+ const P=num('p'),r=num('r')/1200,n=Math.max(1,Math.round(num('n')));
+ const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ $('emi').textContent=tk(emi);$('emiTotal').textContent=tk(emi*n);$('emiInterest').textContent=tk(emi*n-P);
+ const m=num('sp'),sr=num('sr')/1200,months=Math.round(num('sy')*12);
+ const fv=sr===0?m*months:m*((Math.pow(1+sr,months)-1)/sr)*(1+sr);
+ $('saveTotal').textContent=tk(fv);$('saveOwn').textContent=tk(m*months);$('saveGain').textContent=tk(fv-m*months);
+ const c=num('cp')*Math.pow(1+num('cr')/100,num('cy'));
+ $('compTotal').textContent=tk(c);$('compGain').textContent=tk(c-num('cp'));
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "background_color": "#04070a",
+  "description": "EMI, savings-goal and compound-interest calculator in taka (BDT), offline. By Nayon Ahamed (NayonCodeX).",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "bn",
+  "name": "TakaCalc",
+  "short_name": "TakaCalc",
+  "start_url": "index.html",
+  "theme_color": "#04070a"
+}
